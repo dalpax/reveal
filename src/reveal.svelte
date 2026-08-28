@@ -9,7 +9,7 @@
   import Navbar from "$lib/components/navbar.svelte";
   import Footer from "$lib/components/footer.svelte";
   import HistoryPanel from "$lib/components/history-panel.svelte";
-  import { runUpdater, type UpdateStatus } from "$lib/updater";
+  import { type UpdateStatus } from "$lib/updater";
   import { isTauriRuntime } from "$lib/runtime";
   import { getPreviewState } from "$lib/preview";
   import {
@@ -26,7 +26,7 @@
   let connected = false;
   let champSelect: ChampSelect | null = null;
   let config: Config | null = null;
-  let updateStatus: UpdateStatus = "Checking";
+  let updateStatus: UpdateStatus = "UpToDate";
   let activePage: "reveal" | "history" = "reveal";
   let history: LobbyHistoryEntry[] = [];
   let activeLobbyId: string | null = null;
@@ -122,11 +122,6 @@
         logFrontendError("Failed to initialize Reveal", error);
       }
 
-      if (!disposed) {
-        await runUpdater((status) => {
-          if (!disposed) updateStatus = status;
-        });
-      }
     }
 
     void initialize();
