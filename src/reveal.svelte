@@ -15,7 +15,7 @@
   import DiscordPrompt from "$lib/components/discord-prompt.svelte";
   import { DISCORD_URL, openExternalLink } from "$lib/link_actions";
   import type { LiveGame } from "$lib/live_game";
-  import { runUpdater, type UpdateStatus } from "$lib/updater";
+  import { type UpdateStatus } from "$lib/updater";
   import { isTauriRuntime } from "$lib/runtime";
   import { getPreviewState, previewForProvider, previewWithRole } from "$lib/preview";
   import {
@@ -41,7 +41,7 @@
   let champSelect: ChampSelect | null = null;
   let matchups: MatchupBoard | null = null;
   let config: Config | null = null;
-  let updateStatus: UpdateStatus = "Checking";
+  let updateStatus: UpdateStatus = "UpToDate";
   let activePage: "reveal" | "history" | "auto" = "reveal";
   /** The browser preview's sample board, shown as the chosen provider would. */
   let previewMatchups: MatchupBoard | null = null;
@@ -280,12 +280,6 @@
       } catch (error) {
         listeners.forEach((stopListening) => stopListening());
         logFrontendError("Failed to initialize Reveal", error);
-      }
-
-      if (!disposed) {
-        await runUpdater((status) => {
-          if (!disposed) updateStatus = status;
-        });
       }
     }
 
